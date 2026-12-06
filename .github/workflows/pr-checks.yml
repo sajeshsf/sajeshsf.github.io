@@ -55,7 +55,8 @@ jobs:
 
   playwright-tests:
     name: Playwright (${{ matrix.name }})
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.57 can't install browsers on ubuntu-latest (26.04)
+    runs-on: ubuntu-24.04
     continue-on-error: ${{ matrix.allow_failure }}
     strategy:
       fail-fast: false
