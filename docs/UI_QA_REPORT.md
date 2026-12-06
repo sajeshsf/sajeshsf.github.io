@@ -2,7 +2,7 @@
 
 Audit of the integrated site (all feature branches merged) at 375 px, 768 px and 1280 px on `/`, `/writing/`, a post detail page, `/experience/` and `/projects/`. Every finding marked **Fixed** was confirmed in Chromium with `getComputedStyle` before the fix and re-checked after it. The layout (grids, columns, section order, component structure) is unchanged.
 
-Status: **Fixed** = fixed in this branch · **Open** = listed only, not changed.
+Status: **Fixed** = fixed in this branch · **Open** = listed only, not changed · **Won't fix (design choice)** = left as is because fixing it would visibly change the layout.
 
 ## 1. Cascade, font size and font family
 
