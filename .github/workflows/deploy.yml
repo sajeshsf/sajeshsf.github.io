@@ -83,7 +83,8 @@ jobs:
 
   post-deploy-tests:
     name: Post-deploy (${{ matrix.name }})
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.57 can't install browsers on ubuntu-latest (26.04)
+    runs-on: ubuntu-24.04
     needs: deploy
     continue-on-error: ${{ matrix.allow_failure }}
     strategy:
