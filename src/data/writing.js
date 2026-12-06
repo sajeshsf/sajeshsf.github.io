@@ -81,9 +81,11 @@ import rishikesh from './blog/rishikesh.js'
 import shimla from './blog/shimla.js'
 import srinagar from './blog/srinagar.js'
 import udupi from './blog/udupi.js'
+import productCompanyOrSalesCompany from './blog/product-company-or-sales-company.js'
 
 // All writing posts - add new posts here by importing and adding to the array
 export const writing = [
+  productCompanyOrSalesCompany,
   albumsYouMustHear,
   articulationPerspicuityEloquence,
   grit,
