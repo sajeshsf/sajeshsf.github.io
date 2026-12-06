@@ -29,26 +29,26 @@ Status: **Fixed** = fixed in this branch · **Open** = listed only, not changed.
 | C5 | Fixed | `<meta name="theme-color">` (5 HTML entry points) | `#03050f`, while the page background is `#000000` | Now `#000000`. |
 | C6 | Fixed | `.section-title::after` underline | Solid `--border-bright`, while the other accents (scroll progress) use the cyan→purple gradient | Shared `--accent-gradient` token. |
 
-## 3. Margins and spacing (listed only)
+## 3. Margins and spacing
 
-| ID | Where | Observation | Suggested fix |
-|----|-------|-------------|---------------|
-| M1 | `.container` | `width: min(1200px, 100% − 2rem)` plus `padding-inline: 1rem` gives a double gutter. `.main > .container` then resets inline padding to 0, so sub-page content edges don't line up with the header and footer. | Pick one gutter mechanism. |
-| M2 | Fixed header offset | The header height is hard-coded as `+100px` / `scroll-margin-top: 100px`, but the measured header is 95 px. Mobile `.main` adds a further `--spacing-xl`. | Add a `--header-height` token. |
-| M3 | Timeline vs. projects | The inline `margin: 0` on the timeline `<ul>` removes `.timeline`'s top margin, while the projects grid keeps `--spacing-lg`, so the gap under the section titles is uneven. | Remove the inline margin. |
-| M4 | Post breadcrumb | The icon gap is doubled (0.5 rem gap + 0.5 rem span margin). The Home/About/… links are padded but "Back to Writing" is not, so their baselines don't line up. "Back to Writing" links to `/#writing`, not `/writing/`. | Use a single gap and consistent padding. |
-| M5 | `ExpandableText` "Read more" | 0.5 rem gap + 0.25 rem extra margin on the arrow. | Use the gap only. |
-| M6 | Utility scale | `margin-top-lg` is 1 rem while `--spacing-lg` is 1.5 rem. `margin-bottom-xl` equals `margin-bottom-2xl`. `margin-bottom-0` is used but not defined. | Align the utilities with the tokens. |
+| ID | Status | Where | Observation | Fix |
+|----|--------|-------|-------------|-----|
+| M1 | Open | `.container` | `width: min(1200px, 100% − 2rem)` plus `padding-inline: 1rem` gives a double gutter. `.main > .container` then resets inline padding to 0, so sub-page content edges don't line up with the header and footer. | Pick one gutter mechanism. This moves content edges, so it is a layout decision. |
+| M2 | Fixed | Fixed header offset | The header height was hard-coded as `+100px` / `scroll-margin-top: 100px`, but the measured header is 95 px | New `--header-height: 95px` token, used by both rules. |
+| M3 | Fixed | Timeline vs. projects | The inline `margin: 0` on the timeline `<ul>` removed `.timeline`'s top margin, so the gap under the section titles was uneven | The inline margin is removed. Both gaps now measure 32 px. |
+| M4 | Fixed | Post breadcrumb | The icon gap was doubled (0.5 rem gap + 0.5 rem span margin), and "Back to Writing" wasn't padded like the other links | The gap is used alone, and the link has the same padding as its neighbours. It still links to `/#writing`, matching the nav. |
+| M5 | Fixed | `ExpandableText` "Read more" | 0.5 rem gap + 0.25 rem extra margin on the arrow | The gap is used alone. |
+| M6 | Fixed | Utility scale | `margin-top-lg` was 1 rem against `--spacing-lg` 1.5 rem. `margin-bottom-xl` equalled `margin-bottom-2xl`. `margin-bottom-0` was used but not defined | The utilities use the spacing tokens, and `margin-bottom-0` is defined. |
 
-## 4. Overlap, z-index and motion (listed only)
+## 4. Overlap, z-index and motion
 
-| ID | Where | Observation |
-|----|-------|-------------|
-| O1 | `.hero-scroll-indicator` | It is `position: fixed`. After scrolling it is hidden only by the hero's opacity, so an invisible 44 px link stays clickable over content at the bottom centre. |
-| O2 | `.hero-scroll-indicator` | The `fadeInUp` animation (fill-mode `both`) replaces `translateX(-50%)`. The measured left edge is at x = 640 of 1280, so the indicator sits half its width (29 px) right of centre. |
-| O3 | Hamburger → X | `translate(6px, ±6px)` on an 18 px box laid out with `space-around` makes the X asymmetric. |
-| O4 | `.rotating-tagline` | `min-width: 200px; text-align: left` inside the centred hero, so the line shifts each time the tagline changes. |
-| O5 | `.hero` | `height: 100vh` on mobile hides content under the browser chrome. `100svh` would fix this. |
+| ID | Status | Where | Observation | Fix |
+|----|--------|-------|-------------|-----|
+| O1 | Fixed | `.hero-scroll-indicator` | After scrolling it was hidden only by the hero's opacity, so an invisible 44 px link stayed clickable over content | The hero gets `pointer-events: none` once it is fully faded. |
+| O2 | Fixed | `.hero-scroll-indicator` | The `fadeInUp` animation replaced `translateX(-50%)`, so the indicator sat 29 px right of centre | New `fadeInUpCentered` keyframes keep the −50% offset. It is now centred at 375, 768 and 1280 px. |
+| O3 | Fixed | Hamburger → X | `translate(6px, ±6px)` after rotation made the X asymmetric | `translateY(±6px) rotate(±45deg)`. The two bars now cross on the same box. |
+| O4 | Fixed | `.rotating-tagline` | `text-align: left` inside the centred hero shifted the line each time the tagline changed | `text-align: center`. |
+| O5 | Fixed | `.hero`, mobile menu panel | `100vh` hid content under mobile browser chrome | `100svh` (hero) and `100dvh` (menu panel), with `100vh` kept as a fallback. |
 
 ## 5. Inconsistencies
 

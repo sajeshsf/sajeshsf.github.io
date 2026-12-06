@@ -29,6 +29,7 @@
   --spacing-lg: 1.5rem;
   --spacing-xl: 2rem;
   --spacing-2xl: 3rem;
+  --header-height: 95px; /* measured height of the fixed header */
   /* Radius */
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
@@ -268,7 +269,7 @@ textarea {
 }
 
 .mobile-menu-toggle[aria-expanded="true"] .hamburger span:nth-child(1) {
-  transform: rotate(45deg) translate(6px, 6px);
+  transform: translateY(6px) rotate(45deg);
 }
 
 .mobile-menu-toggle[aria-expanded="true"] .hamburger span:nth-child(2) {
@@ -276,7 +277,7 @@ textarea {
 }
 
 .mobile-menu-toggle[aria-expanded="true"] .hamburger span:nth-child(3) {
-  transform: rotate(-45deg) translate(6px, -6px);
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 /* Social Links */
@@ -349,7 +350,7 @@ textarea {
 
 .main > .container {
   padding: var(--spacing-2xl) 0;
-  padding-top: calc(var(--spacing-2xl) + 100px); /* Add extra padding to account for fixed header */
+  padding-top: calc(var(--spacing-2xl) + var(--header-height)); /* clear the fixed header */
 }
 
 /* :where() keeps these defaults at element specificity so heading classes win */
@@ -361,7 +362,7 @@ textarea {
   margin: 0 0 var(--spacing-md);
   letter-spacing: -0.01em;
   color: var(--text-primary);
-  scroll-margin-top: 100px; /* Account for fixed header height */
+  scroll-margin-top: var(--header-height); /* clear the fixed header */
 }
 
 :where(.main) h2 {
@@ -727,7 +728,9 @@ textarea {
     width: 280px;
     max-width: 85vw;
     height: 100vh;
+    height: 100dvh;
     max-height: 100vh;
+    max-height: 100dvh;
     background: var(--bg-primary);
     border-left: 1px solid var(--border);
     flex-direction: column;
@@ -819,7 +822,9 @@ html {
 /* Hero Section with Parallax */
 .hero {
   min-height: 100vh;
+  min-height: 100svh;
   height: 100vh;
+  height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -932,7 +937,7 @@ html {
   color: var(--accent-soft);
   font-weight: 500;
   min-width: 200px;
-  text-align: left;
+  text-align: center;
   transform-style: preserve-3d;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -1028,7 +1033,7 @@ html {
   align-items: center;
   justify-content: center;
   z-index: 10;
-  animation: fadeInUp 1s ease-out 0.4s both;
+  animation: fadeInUpCentered 1s ease-out 0.4s both;
   cursor: pointer;
   text-decoration: none;
   color: inherit;
@@ -1091,6 +1096,18 @@ html {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Same motion for elements centred with translateX(-50%) */
+@keyframes fadeInUpCentered {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 30px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
   }
 }
 
@@ -1793,7 +1810,7 @@ html {
 }
 
 .margin-top-lg {
-  margin-top: 1rem;
+  margin-top: var(--spacing-lg);
 }
 
 .margin-top-xl {
@@ -1816,12 +1833,16 @@ html {
   margin-bottom: 1.25rem;
 }
 
+.margin-bottom-0 {
+  margin-bottom: 0;
+}
+
 .margin-bottom-xl {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--spacing-xl);
 }
 
 .margin-bottom-2xl {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--spacing-2xl);
 }
 
 .line-height-loose {
