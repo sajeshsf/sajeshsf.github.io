@@ -15,8 +15,8 @@ Status: **Fixed** = fixed in this branch · **Open** = listed only, not changed.
 | F5 | Fixed | Roboto weight 600 (h2, `.card h3`, `.subtitle-card`, writing `h2/h3/strong`) | Only weights 300/400/500/700 were loaded, so 600 rendered as 700 and the 600-vs-700 hierarchy collapsed | `@fontsource/roboto/600.css` is now imported. |
 | F6 | Fixed | Post detail header (`/writing/#…`) | `<header class="detail-header">` gave the whole header 2 rem bold. The classes `m-0`, `mt-md`, `mt-lg`, `font-size-0-95` and `font-size-1-05` don't exist, so the category and date lines drew at **30 px bold** | The category and date are now 15–17 px regular. The header no longer uses the class, and the undefined utilities were replaced with existing ones. |
 | F7 | Fixed | Fonts were loaded twice | `@fontsource` was imported in both `src/index.css` and `src/main.jsx` | Fonts are now imported only in `main.jsx`. |
-| F8 | Open | `.main p` (0,1,1) beats `.text-muted` and the `margin-*` utilities on `<p>` | Every `p.text-muted` shows `--text-secondary` instead of `--text-muted`, and `margin-top-sm` / `margin-bottom-sm` on paragraphs have no effect | Changing this would dim a lot of body copy, so it is a design decision. Either drop `.text-muted`'s colour or use `:where(.main) p`. |
-| F9 | Open | Font-size sprawl | 0.85 / 0.9 / 0.95 / 1 / 1.05 / 1.1 rem are all in use, and `.text-muted` adds a compounding `0.95em` | Collapse these to a 4-step type scale. |
+| F8 | Won't fix (design choice) | `.main p` (0,1,1) beats `.text-muted` and the `margin-*` utilities on `<p>` | Every `p.text-muted` shows `--text-secondary` instead of `--text-muted`, and `margin-top-sm` / `margin-bottom-sm` on paragraphs have no effect | Changing this would dim a lot of body copy, so it is a design decision. Either drop `.text-muted`'s colour or use `:where(.main) p`. |
+| F9 | Won't fix (design choice) | Font-size sprawl | 0.85 / 0.9 / 0.95 / 1 / 1.05 / 1.1 rem are all in use, and `.text-muted` adds a compounding `0.95em` | Collapse these to a 4-step type scale. |
 
 ## 2. Colour mismatches
 
@@ -33,7 +33,7 @@ Status: **Fixed** = fixed in this branch · **Open** = listed only, not changed.
 
 | ID | Status | Where | Observation | Fix |
 |----|--------|-------|-------------|-----|
-| M1 | Open | `.container` | `width: min(1200px, 100% − 2rem)` plus `padding-inline: 1rem` gives a double gutter. `.main > .container` then resets inline padding to 0, so sub-page content edges don't line up with the header and footer. | Pick one gutter mechanism. This moves content edges, so it is a layout decision. |
+| M1 | Won't fix (design choice) | `.container` | `width: min(1200px, 100% − 2rem)` plus `padding-inline: 1rem` gives a double gutter. `.main > .container` then resets inline padding to 0, so sub-page content edges don't line up with the header and footer. | Pick one gutter mechanism. This moves content edges, so it is a layout decision. |
 | M2 | Fixed | Fixed header offset | The header height was hard-coded as `+100px` / `scroll-margin-top: 100px`, but the measured header is 95 px | New `--header-height: 95px` token, used by both rules. |
 | M3 | Fixed | Timeline vs. projects | The inline `margin: 0` on the timeline `<ul>` removed `.timeline`'s top margin, so the gap under the section titles was uneven | The inline margin is removed. Both gaps now measure 32 px. |
 | M4 | Fixed | Post breadcrumb | The icon gap was doubled (0.5 rem gap + 0.5 rem span margin), and "Back to Writing" wasn't padded like the other links | The gap is used alone, and the link has the same padding as its neighbours. It still links to `/#writing`, matching the nav. |
@@ -60,4 +60,4 @@ Status: **Fixed** = fixed in this branch · **Open** = listed only, not changed.
 | I4 | Fixed | Header social icons | 36 px on desktop, 44 px everywhere else | 44 px everywhere. |
 | I5 | Fixed | Duplicate or conflicting rules | `.project-link` (colour), `.expand-button:hover` (colour), `.projects-fade-overlay`, legacy `.expand-*-button:hover`, `.writing-grid-container`, `.writing-meta`, `.transition-transform`, `.list-style-disc`, and the form-control font block | The duplicates are removed. |
 | I6 | Fixed | Series label on the home writing cards | Styled inline | Now uses a `.post-series` class. |
-| I7 | Open | Writing cards | The same post is drawn as `.card` on the home page and as `.card-div` with a 4 px category bar on `/writing/` | Pick one card style. That is a design decision. |
+| I7 | Won't fix (design choice) | Writing cards | The same post is drawn as `.card` on the home page and as `.card-div` with a 4 px category bar on `/writing/` | Pick one card style. That is a design decision. |
