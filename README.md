@@ -145,7 +145,7 @@ The site is fully optimized for search engines. Key SEO features include:
 ### SEO Files
 
 - `public/robots.txt` - Search engine crawler instructions
-- `public/sitemap.xml` - Site structure for search engines
+- `sitemap.xml` - Generated at build time by `scripts/sitemap-plugin.js` from the site pages and every published (non-draft) post
 - `index.html` - Base meta tags and structured data
 - `src/components/SEO.jsx` - Dynamic meta tag component
 
