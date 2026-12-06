@@ -20,30 +20,41 @@ export default {
 ```
 ## Adding New Posts
 
-1. Create a new file in this directory (e.g., `my-post.js`)
-2. Export the post content following the structure
-3. Import and add to `writing.js` array in the parent directory
+1. Create a new file in this directory (e.g., `my-post.js`) - copy `draft-example.js` as a starting point
+2. Export the post content following the structure (include an `id`, used in the URL: `/writing/#my-post`)
+3. That's it - `writing.js` picks up every file in this folder automatically and lists new posts first, newest date first. Don't edit `writing.js`, `index.css` or the sitemap for a new post; keeping each post to its own file is what lets post PRs merge without conflicts.
 
-## Detailed Documentation
+## Drafts: merge early, publish when ready
 
-For complete blog post structure, categories, and content format documentation, see [src/README.md](../../README.md#data).
+Add `draft: true` to a post to keep it unlisted:
 
-```javascript
-// In writing.js array:
-{
-  id: 'my-post',
-  ...myPost
-}
-```
+- It opens at its URL, `/writing/#my-post`, with a "Draft" banner and a `noindex` tag for search engines.
+- It is left out of the Writing page, the Home page, category and series lists, and the sitemap.
+- Add `?preview` to a page URL (e.g. `/writing/?preview`) to list drafts too, each marked with a Draft badge.
+
+Workflow: merge the post with `draft: true`, review it on the live site by URL, keep refining it in small merges, then delete `draft: true` and merge to publish.
+
+Drafts are unlisted, not private: the content ships in the site's JavaScript, so anyone with the link (or reading the source) can see it. Keep anything confidential on a branch and preview it locally with `npm run dev`.
 
 ## Content Format
 
 - **title**: Post title (required)
 - **date**: Publication date in ISO format (YYYY-MM-DD) (required)
-- **category**: One of 'how-tos', 'communication-craft', 'internet-finds', 'book-notes', 'travel', 'travel-food-experiences', 'writes' (required)
+- **category**: One of 'how-tos', 'communication-craft', 'internet-finds', 'book-notes', 'travel', 'travel-food-experiences', 'writes'
 - **summary**: Brief summary for listing pages (optional but recommended)
+- **draft**: `true` to keep the post unlisted until it is ready (optional)
+- **updated**: Last-updated date (YYYY-MM-DD) used for the sitemap's `lastmod` (optional; defaults to `date`)
 - **content**: Full HTML content of the post (required)
-- **seriesTitle**: If part of a series (optional)
+- **category**: Optional while drafting - an uncategorized post still renders; assign a category later
+- **series**: Optional series id from `writingSeries` in `writing.js` (`'brain-dump'`, `'rabbit-hole'`, `'self-introspection'`)
+- **seriesTitle**: Legacy display name for series not in the registry (optional)
+
+## Series vs. Category
+
+- **Category** = the topic (book notes, travel, how-tos...).
+- **Series** = the mode of writing (Brain Dump, Rabbit Hole, Self Introspection).
+
+They are independent: a post can have either, both, or neither. To add a new series, add an entry to `writingSeries` in `src/data/writing.js`.
 
 ## HTML Content
 

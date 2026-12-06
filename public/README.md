@@ -13,7 +13,6 @@ Publicly accessible assets for the portfolio website. Files in this directory ar
 ### SEO Files
 
 - **robots.txt** - Search engine crawler instructions
-- **sitemap.xml** - XML sitemap for search engines
 - **googled367af80c22ab839.html** - Google Search Console verification file
 
 ### Documents
@@ -31,21 +30,9 @@ Instructs search engine crawlers:
 
 ## sitemap.xml
 
-XML sitemap listing all pages for search engines:
-- Homepage (`/`)
-- About page (`/about/`)
-- Experience page (`/experience/`)
-- Projects page (`/projects/`)
-- Writing page (`/writing/`)
-- Individual blog posts
+Not stored here: `sitemap.xml` is generated at build time by `scripts/sitemap-plugin.js`. It lists the site pages and every published post in `src/data/blog/`; posts with `draft: true` are left out. Nothing needs editing by hand when a post is added or published.
 
 **Location:** `https://sajeshsf.github.io/sitemap.xml`
-
-**Update:** When adding new pages, update the sitemap with:
-- `<loc>` - Full URL
-- `<lastmod>` - Last modification date
-- `<changefreq>` - Update frequency (monthly, weekly, etc.)
-- `<priority>` - Priority (0.0 to 1.0)
 
 ## Google Search Console Verification
 

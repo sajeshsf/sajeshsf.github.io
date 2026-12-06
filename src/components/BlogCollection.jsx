@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types'
-import { writingCategories } from '../data/writing.js'
+import { writingCategories, getPostUrl, isDraft } from '../data/writing.js'
 import { slugify } from '../utils/slugify.js'
 
 export default function BlogCollection({ title, posts, collectionColor = 'blue' }) {
@@ -30,9 +30,10 @@ export default function BlogCollection({ title, posts, collectionColor = 'blue' 
                         </a>
                       )}
                     </div>
+                    {isDraft(post) && <span className="draft-badge">Draft</span>}
                     <a
                       className="subtitle-card"
-                      href={`/writing/#${postSlug}`}
+                      href={getPostUrl(post)}
                     >
                       {post.title}
                     </a>
