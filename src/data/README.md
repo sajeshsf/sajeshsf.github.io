@@ -73,6 +73,7 @@ Blog posts and articles organized by category.
     | 'book-notes'
     | 'travel'
     | 'travel-food-experiences'
+    | 'good-words'
     | 'writes',
   summary: 'Brief summary',
   content: '<HTML content>',
@@ -87,6 +88,7 @@ Blog posts and articles organized by category.
 - `book-notes` - Highlights and reflections from books
 - `travel` - Destination notes, itineraries, and travel planning tips
 - `travel-food-experiences` - Stories from travels, food adventures, and life experiences
+- `good-words` - Words worth knowing, with meanings and origins
 - `writes` - Short quotes and reflections
 
 ### blog/

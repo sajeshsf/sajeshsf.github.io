@@ -37,6 +37,12 @@ export const writingCategories = {
     description: 'Stories from travels, food adventures, and life experiences',
     icon: '✈️',
   },
+  'good-words': {
+    id: 'good-words',
+    name: 'Good Words',
+    description: 'Words worth knowing, with meanings and origins',
+    icon: '🔤',
+  },
   writes: {
     id: 'writes',
     name: 'Writes',
@@ -81,6 +87,11 @@ import rishikesh from './blog/rishikesh.js'
 import shimla from './blog/shimla.js'
 import srinagar from './blog/srinagar.js'
 import udupi from './blog/udupi.js'
+import apricity from './blog/apricity.js'
+import abendrot from './blog/abendrot.js'
+import alpenglow from './blog/alpenglow.js'
+import apophenia from './blog/apophenia.js'
+import satisficing from './blog/satisficing.js'
 
 // All writing posts - add new posts here by importing and adding to the array
 export const writing = [
@@ -119,6 +130,11 @@ export const writing = [
   goa,
   gokarna,
   udupi,
+  apricity,
+  abendrot,
+  alpenglow,
+  apophenia,
+  satisficing,
   // Add more blog posts here as you create them
 ]
 
