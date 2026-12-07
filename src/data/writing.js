@@ -58,6 +58,7 @@ import nobodyClapsUntilEverybodyClaps from './blog/nobody-claps-until-everybody-
 import ifMoneyAndStatusIsNoObjectWhatWouldYouDo from './blog/if-money-and-status-is-no-object-what-would-you-do.js'
 import theWorldIsThereForTaking from './blog/the-world-is-there-for-taking.js'
 import whyDogsAreSpecial from './blog/why-dogs-are-special.js'
+import whenYouArgueWithRealityYouWillLoseEveryTime from './blog/when-you-argue-with-reality-you-will-lose-every-time.js'
 import soc2Overview from './blog/soc2-overview.js'
 import gameOfLifePrinciples from './blog/game-of-life-principles.js'
 import albumsYouMustHear from './blog/1001-albums-you-must-hear-before-you-die.js'
@@ -101,6 +102,7 @@ export const writing = [
   ifMoneyAndStatusIsNoObjectWhatWouldYouDo,
   theWorldIsThereForTaking,
   whyDogsAreSpecial,
+  whenYouArgueWithRealityYouWillLoseEveryTime,
   soc2Overview,
   gameOfLifePrinciples,
   haridwar,
