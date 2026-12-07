@@ -1,6 +1,12 @@
 // Writing/blog posts organized by category
 
 export const writingCategories = {
+  'learn-with-me': {
+    id: 'learn-with-me',
+    name: 'Learn With Me',
+    description: 'Learning a new concept in public and recording the path so others can follow it',
+    icon: '🧭',
+  },
   'how-tos': {
     id: 'how-tos',
     name: 'How-Tos',
@@ -81,9 +87,11 @@ import rishikesh from './blog/rishikesh.js'
 import shimla from './blog/shimla.js'
 import srinagar from './blog/srinagar.js'
 import udupi from './blog/udupi.js'
+import coolingAChipInSpace01 from './blog/learn-with-me-cooling-a-chip-in-space-01.js'
 
 // All writing posts - add new posts here by importing and adding to the array
 export const writing = [
+  coolingAChipInSpace01,
   albumsYouMustHear,
   articulationPerspicuityEloquence,
   grit,

@@ -1531,6 +1531,60 @@ html {
   color: var(--accent-hover);
 }
 
+/* Learning-series elements: equations, tables, callouts, answer reveals */
+.writing-content .equation {
+  margin: var(--spacing-md) 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  color: var(--text-primary);
+  text-align: center;
+  overflow-x: auto;
+}
+
+.writing-content table {
+  display: block;
+  width: 100%;
+  margin: var(--spacing-md) 0;
+  border-collapse: collapse;
+  overflow-x: auto;
+}
+
+.writing-content th,
+.writing-content td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.writing-content th {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.writing-content .callout {
+  margin: var(--spacing-md) 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-left: 3px solid var(--accent-soft);
+  background: var(--bg-card);
+  border-radius: 0 8px 8px 0;
+}
+
+.writing-content details {
+  margin: var(--spacing-md) 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.writing-content summary {
+  cursor: pointer;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
 /* Blog Masonry Grid */
 .blog-masonry-grid {
   margin-top: 2rem;

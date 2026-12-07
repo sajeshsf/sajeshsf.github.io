@@ -67,7 +67,8 @@ Blog posts and articles organized by category.
   id: 'unique-id',
   title: 'Post Title',
   date: 'YYYY-MM-DD',
-  category: 'how-tos'
+  category: 'learn-with-me'
+    | 'how-tos'
     | 'communication-craft'
     | 'internet-finds'
     | 'book-notes'
@@ -81,6 +82,7 @@ Blog posts and articles organized by category.
 ```
 
 **Categories:**
+- `learn-with-me` - Learning a new concept in public, recording the path for others (multi-part series)
 - `how-tos` - Step-by-step guides and tutorials
 - `communication-craft` - Notes on writing, rhetoric, and clarity
 - `internet-finds` - Curated notes on useful links, tools, and ideas from the web
