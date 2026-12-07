@@ -92,6 +92,7 @@ import abendrot from './blog/abendrot.js'
 import alpenglow from './blog/alpenglow.js'
 import apophenia from './blog/apophenia.js'
 import satisficing from './blog/satisficing.js'
+import jugaad from './blog/jugaad.js'
 
 // All writing posts - add new posts here by importing and adding to the array
 export const writing = [
@@ -135,6 +136,7 @@ export const writing = [
   alpenglow,
   apophenia,
   satisficing,
+  jugaad,
   // Add more blog posts here as you create them
 ]
 
