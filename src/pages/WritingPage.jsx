@@ -45,9 +45,13 @@ export default function WritingPage() {
     return (
       <section aria-labelledby="writing-detail-title">
         <nav className="breadcrumb-nav" style={{ marginBottom: '1.5rem', display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
-          <a href="/#writing" className="breadcrumb-link">
+          <a
+            href="/#writing"
+            className="breadcrumb-link"
+            style={{ fontSize: '0.9rem', padding: '0.5rem 0.75rem' }}
+          >
             <ArrowLeft size={16} />
-            <span style={{ marginLeft: '0.5rem' }}>Back to Writing</span>
+            <span>Back to Writing</span>
           </a>
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginLeft: 'auto' }}>
             <a
