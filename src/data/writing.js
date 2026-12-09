@@ -62,6 +62,7 @@ import soc2Overview from './blog/soc2-overview.js'
 import gameOfLifePrinciples from './blog/game-of-life-principles.js'
 import albumsYouMustHear from './blog/1001-albums-you-must-hear-before-you-die.js'
 import grit from './blog/grit.js'
+import theBackOfTheNapkin from './blog/the-back-of-the-napkin.js'
 import discernmentQuality from './blog/discernment-quality.js'
 import roadmapSh from './blog/roadmap-sh.js'
 import internetFindsIntro from './blog/internet-finds-intro.js'
@@ -84,6 +85,7 @@ import udupi from './blog/udupi.js'
 
 // All writing posts - add new posts here by importing and adding to the array
 export const writing = [
+  theBackOfTheNapkin,
   albumsYouMustHear,
   articulationPerspicuityEloquence,
   grit,
