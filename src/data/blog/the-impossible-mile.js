@@ -5,6 +5,7 @@ export default {
   title: "The Impossible Mile (The Devil's Mile)",
   series: 'rabbit-hole',
   date: '2026-11-20',
+  draft: true,
   url: '/writing/the-impossible-mile',
   summary: "A workout test I find interesting - what it is, how it's scored, and my attempts.",
   stats: 'Draft',
