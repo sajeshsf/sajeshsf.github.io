@@ -26,7 +26,10 @@ export default function HomePage() {
     if (heroRef.current) {
       const parallax = Math.min(scrollY * SCROLL_PARALLAX_FACTOR, 200)
       heroRef.current.style.transform = `translateY(${parallax}px)`
-      heroRef.current.style.opacity = Math.max(0, 1 - scrollY / SCROLL_FADE_START)
+      const opacity = Math.max(0, 1 - scrollY / SCROLL_FADE_START)
+      heroRef.current.style.opacity = opacity
+      // A faded-out hero (and its fixed scroll indicator) must not catch clicks
+      heroRef.current.style.pointerEvents = opacity === 0 ? 'none' : ''
     }
   }, [scrollY])
 
