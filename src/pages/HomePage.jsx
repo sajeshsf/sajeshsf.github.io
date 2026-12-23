@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { writing, writingCategories } from '../data/writing.js'
+import { writing, writingCategories, getSeriesTitle, getPostUrl, isDraft } from '../data/writing.js'
 import { useScroll } from '../utils/useScroll.js'
 import { slugify } from '../utils/slugify.js'
 import {
@@ -26,7 +26,10 @@ export default function HomePage() {
     if (heroRef.current) {
       const parallax = Math.min(scrollY * SCROLL_PARALLAX_FACTOR, 200)
       heroRef.current.style.transform = `translateY(${parallax}px)`
-      heroRef.current.style.opacity = Math.max(0, 1 - scrollY / SCROLL_FADE_START)
+      const opacity = Math.max(0, 1 - scrollY / SCROLL_FADE_START)
+      heroRef.current.style.opacity = opacity
+      // A faded-out hero (and its fixed scroll indicator) must not catch clicks
+      heroRef.current.style.pointerEvents = opacity === 0 ? 'none' : ''
     }
   }, [scrollY])
 
@@ -157,15 +160,16 @@ export default function HomePage() {
                 const postSlug = post.id ?? slugify(post.title)
                 return (
                   <article key={postSlug} className="card">
+                    {isDraft(post) && <span className="draft-badge">Draft</span>}
                     {post.series && (
                       <div style={{ marginBottom: '0.5rem' }}>
                         <span className="post-series">
-                          Series: {post.seriesTitle || post.series}
+                          Series: {getSeriesTitle(post)}
                         </span>
                       </div>
                     )}
                     <h3 className="no-margin margin-bottom-sm">
-                      <a href={`/writing/#${postSlug}`}>{post.title}</a>
+                      <a href={getPostUrl(post)}>{post.title}</a>
                     </h3>
                     <p className="text-muted no-margin font-size-xs">
                       <time dateTime={post.date}>{post.date}</time>

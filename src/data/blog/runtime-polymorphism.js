@@ -4,6 +4,7 @@ export default {
   title: 'Runtime Polymorphism: How Virtual Dispatch Works',
   category: 'how-tos',
   date: '2026-11-23',
+  draft: true,
   url: '/writing/runtime-polymorphism',
   summary: 'What runtime polymorphism is, how virtual functions and vtables make it work in C++, what it costs, and when to reach for it.',
   content: `<h2>Runtime Polymorphism: How Virtual Dispatch Works</h2>
