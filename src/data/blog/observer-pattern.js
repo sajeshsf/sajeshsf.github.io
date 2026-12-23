@@ -6,6 +6,7 @@ export default {
   series: 'design-patterns',
   seriesTitle: 'Design Patterns in Practice',
   date: '2026-11-23',
+  draft: true,
   url: '/writing/observer-pattern',
   summary:
     'You have almost certainly used the Observer pattern this week without noticing. A look at what it is, where .NET and similar frameworks bake it in, and the traps that come with it.',

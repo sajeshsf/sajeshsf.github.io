@@ -28,7 +28,6 @@ export default function TimelineGrid({ initialCount = INITIAL_TIMELINE_ITEMS }) 
         ref={containerRef}
         className="timeline"
         style={{
-          margin: 0,
           padding: 0,
           listStyle: 'none',
           ...(hasMore
