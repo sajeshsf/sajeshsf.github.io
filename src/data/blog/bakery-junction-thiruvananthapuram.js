@@ -3,6 +3,7 @@ export default {
   title: 'Why is there a place called Bakery in Thiruvananthapuram?',
   category: 'travel',
   date: '2026-11-23',
+  draft: true,
   summary:
     'The story behind Bakery Junction, the busy crossroads near the Secretariat that is named after a humble bread shop.',
   content: `<h2>Why is there a place called Bakery in Thiruvananthapuram?</h2>
