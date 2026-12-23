@@ -2276,6 +2276,12 @@ html {
   white-space: pre;
 }
 
+.writing-content .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
 /* Tables inside blog posts */
 .writing-content table {
   width: 100%;
@@ -2291,4 +2297,69 @@ html {
   border-bottom: 1px solid rgba(148, 163, 184, 0.25);
   text-align: left;
   vertical-align: top;
+}
+
+/* Series navigation */
+.series-nav {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+}
+
+.series-nav-title {
+  font-size: 1.25rem;
+  margin: 0 0 0.75rem;
+  color: var(--text-primary);
+}
+
+.series-nav-list {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.series-nav-list a {
+  color: var(--accent-soft);
+}
+
+.series-nav-list .is-current {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.series-nav-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.series-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  max-width: 48%;
+  color: var(--accent-soft);
+  text-decoration: none;
+}
+
+.series-nav-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.series-nav-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 600px) {
+  .series-nav-link {
+    max-width: 100%;
+  }
 }

@@ -43,10 +43,12 @@ Drafts are unlisted, not private: the content ships in the site's JavaScript, so
 - **category**: One of 'how-tos', 'communication-craft', 'internet-finds', 'book-notes', 'travel', 'travel-food-experiences', 'writes'
 - **summary**: Brief summary for listing pages (optional but recommended)
 - **draft**: `true` to keep the post unlisted until it is ready (optional)
+- **math**: `true` to render LaTeX (`$...$`, `$$...$$`) with KaTeX (optional)
 - **updated**: Last-updated date (YYYY-MM-DD) used for the sitemap's `lastmod` (optional; defaults to `date`)
 - **content**: Full HTML content of the post (required)
 - **category**: Optional while drafting - an uncategorized post still renders; assign a category later
 - **series**: Optional series id from `writingSeries` in `writing.js` (`'brain-dump'`, `'rabbit-hole'`, `'self-introspection'`)
+- **seriesOrder**: Position of the post in its series (optional). Series with 2+ listed posts get "Part N of M", a table of contents and previous/next links
 - **seriesTitle**: Legacy display name for series not in the registry (optional)
 
 ## Series vs. Category
