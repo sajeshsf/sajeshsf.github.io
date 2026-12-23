@@ -4,6 +4,7 @@ export default {
   title: 'Product Company or Sales Company: Why Choose?',
   category: 'internet-finds',
   date: '2026-12-06',
+  draft: true,
   url: '/writing/product-company-or-sales-company',
   summary: 'Notes on why the best companies master both product-led and sales-led growth, and why presales is the bridge between them.',
   stats: 'Quick read',

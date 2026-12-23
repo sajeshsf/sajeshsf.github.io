@@ -17,6 +17,7 @@
     "test:accessibility": "playwright test tests/accessibility.spec.js",
     "test:visibility": "playwright test tests/visibility.spec.js",
     "test:navigation": "playwright test tests/navigation.spec.js",
+    "test:drafts": "playwright test tests/drafts.spec.js",
     "test": "playwright test"
   },
   "dependencies": {
@@ -29,7 +30,7 @@
     "@axe-core/playwright": "^4.10.0",
     "@eslint/js": "^9.39.1",
     "@lhci/cli": "^0.15.1",
-    "@playwright/test": "^1.48.0",
+    "@playwright/test": "^1.65.1",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
