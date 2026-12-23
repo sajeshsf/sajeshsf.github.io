@@ -1,3 +1,5 @@
+import { slugify } from '../utils/slugify.js'
+
 // Writing/blog posts organized by category
 
 export const writingCategories = {
@@ -158,8 +160,49 @@ const discoveredPosts = Object.values(blogModules)
   .filter((post) => post && !orderedPosts.includes(post))
   .sort((a, b) => String(b.date).localeCompare(String(a.date)))
 
-// All writing posts - the home page shows the first three
-export const writing = [...discoveredPosts, ...orderedPosts]
+// Every post, drafts included - used to open a post directly by its URL
+export const allWriting = [...discoveredPosts, ...orderedPosts]
+
+// A post with `draft: true` is unlisted: it opens at /writing/#<id> but is
+// left out of every list, count and the sitemap until the flag is removed.
+export function isDraft(post) {
+  return post?.draft === true
+}
+
+// Add ?preview to any page URL to list drafts too (marked with a Draft badge)
+export function isPreviewMode() {
+  if (typeof window === 'undefined') return false
+  return new URLSearchParams(window.location.search).has('preview')
+}
+
+// Listed writing posts - the home page shows the first three
+export const writing = isPreviewMode()
+  ? allWriting
+  : allWriting.filter((post) => !isDraft(post))
+
+// Post slug used in URLs: /writing/#<slug>
+export function getPostSlug(post) {
+  return post?.id ?? slugify(post?.title ?? '')
+}
+
+// Keep ?preview on internal links so drafts stay visible while browsing
+export function withPreview(href) {
+  if (!isPreviewMode()) return href
+  const [path, hash] = href.split('#')
+  const url = `${path}${path.includes('?') ? '&' : '?'}preview`
+  return hash === undefined ? url : `${url}#${hash}`
+}
+
+// URL of a post's page
+export function getPostUrl(post) {
+  return withPreview(`/writing/#${getPostSlug(post)}`)
+}
+
+// Find any post by slug, drafts included
+export function findPost(slug) {
+  if (!slug) return null
+  return allWriting.find((post) => getPostSlug(post) === slug) ?? null
+}
 
 // Helper function to get posts by category
 export function getPostsByCategory(categoryId) {

@@ -5,6 +5,7 @@ export default {
   category: 'book-notes',
   series: 'rabbit-hole',
   date: '2026-11-20',
+  draft: true,
   url: '/writing/psycho-cybernetics',
   summary: 'Notes on Maxwell Maltz\'s Psycho-Cybernetics - how self-image steers behaviour and how to retrain it.',
   stats: 'Draft',
