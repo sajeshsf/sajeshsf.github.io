@@ -4,6 +4,7 @@ export default {
   title: 'ASD-STE100: Simplified Technical English',
   category: 'communication-craft',
   date: '2026-11-23',
+  draft: true,
   url: '/writing/asd-ste100-simplified-technical-english',
   summary:
     'What ASD-STE100 is, its main writing rules, and how my own posts compare to it.',
