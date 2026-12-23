@@ -85,7 +85,6 @@ export default function ExpandableText({
             transition: 'transform 0.3s ease',
             display: 'inline-flex',
             alignItems: 'center',
-            marginLeft: '0.25rem',
           }}
         >
           <ArrowDown size={16} />

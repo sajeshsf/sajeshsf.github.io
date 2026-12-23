@@ -4,6 +4,7 @@ export default {
   title: 'The Strangler Fig Pattern: Modernizing Legacy Systems Incrementally',
   category: 'how-tos',
   date: '2026-11-22',
+  draft: true,
   url: '/writing/strangler-fig-pattern',
   summary:
     'How to replace a legacy system piece by piece behind a routing facade, instead of betting everything on a big-bang rewrite.',
