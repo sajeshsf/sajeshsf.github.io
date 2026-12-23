@@ -6,6 +6,7 @@ export default {
   title: 'Proxy Patterns: Putting Something in Between',
   category: 'how-tos',
   date: '2026-11-23',
+  draft: true,
   summary:
     'The Proxy design pattern and its variants (virtual, protection, remote, caching, logging), plus the same idea at the architecture level: reverse proxies, API gateways, and sidecars.',
   content: `<h2>Proxy Patterns: Putting Something in Between</h2>
