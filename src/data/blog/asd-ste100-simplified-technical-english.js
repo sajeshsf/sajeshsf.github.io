@@ -17,7 +17,7 @@ export default {
 
 <h3>Where it comes from</h3>
 
-<p>The aerospace industry made STE in the 1980s. Aircraft maintenance manuals were in English, but many technicians did not speak English as a first language. Unclear instructions can cause errors, and errors on aircraft are dangerous.</p>
+<p>The aerospace industry started work on STE in the late 1970s. The first guide came out in 1986. Aircraft maintenance manuals were in English, but many technicians did not speak English as a first language. Unclear instructions can cause errors, and errors on aircraft are dangerous.</p>
 
 <p>The first name was AECMA Simplified English. Today, the AeroSpace, Security and Defence Industries Association of Europe (ASD) controls the specification. A maintenance group at ASD updates it regularly. You can request a copy of the specification from <a href="https://www.asd-ste100.org/" target="_blank" rel="noopener noreferrer">asd-ste100.org</a>.</p>
 
