@@ -7,6 +7,7 @@ export default {
   seriesTitle: 'Algorithm Fundamentals',
   seriesOrder: 1,
   date: '2026-11-23',
+  draft: true,
   url: '/writing/big-o-notation',
   summary: 'The shared vocabulary for how algorithms scale: common complexity classes, how to analyze code, and the traps to avoid.',
   stats: '8 min read',

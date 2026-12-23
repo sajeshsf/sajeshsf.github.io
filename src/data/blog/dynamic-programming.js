@@ -7,6 +7,7 @@ export default {
   seriesTitle: 'Algorithm Fundamentals',
   seriesOrder: 6,
   date: '2026-11-23',
+  draft: true,
   url: '/writing/dynamic-programming',
   summary: 'Solve problems with overlapping subproblems by storing answers. Memoization vs. tabulation, a step-by-step recipe, and the classic problem patterns.',
   stats: '12 min read',

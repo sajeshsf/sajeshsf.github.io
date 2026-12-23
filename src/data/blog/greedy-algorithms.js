@@ -7,6 +7,7 @@ export default {
   seriesTitle: 'Algorithm Fundamentals',
   seriesOrder: 4,
   date: '2026-11-23',
+  draft: true,
   url: '/writing/greedy-algorithms',
   summary: 'Algorithms that make the locally best choice at every step, the conditions under which that leads to the global optimum, and the classic examples.',
   stats: '9 min read',

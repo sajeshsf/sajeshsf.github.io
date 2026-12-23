@@ -7,6 +7,7 @@ export default {
   seriesTitle: 'Algorithm Fundamentals',
   seriesOrder: 3,
   date: '2026-11-23',
+  draft: true,
   url: '/writing/brute-force-algorithms',
   summary: 'The simplest problem-solving strategy: enumerate every candidate and check it. When it works, when it does not, and how to make it smarter.',
   stats: '7 min read',

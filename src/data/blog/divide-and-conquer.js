@@ -7,6 +7,7 @@ export default {
   seriesTitle: 'Algorithm Fundamentals',
   seriesOrder: 5,
   date: '2026-11-23',
+  draft: true,
   url: '/writing/divide-and-conquer',
   summary: 'Break a problem into independent subproblems, solve them recursively and combine the answers. Includes the Master Theorem and classic examples.',
   stats: '9 min read',

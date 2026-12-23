@@ -7,6 +7,7 @@ export default {
   seriesTitle: 'Algorithm Fundamentals',
   seriesOrder: 2,
   date: '2026-11-23',
+  draft: true,
   url: '/writing/sorting-and-searching',
   summary: 'The classic sorting algorithms, how they compare, and the searching techniques that make sorted data so valuable.',
   stats: '12 min read',

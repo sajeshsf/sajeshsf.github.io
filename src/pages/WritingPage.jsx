@@ -1,15 +1,21 @@
-import { writing, writingCategories, getPostsBySeries } from '../data/writing.js'
+import { useEffect } from 'react'
+import {
+  writing,
+  writingCategories,
+  writingSeries,
+  getSeriesTitle,
+  getPostSlug,
+  getPostUrl,
+  withPreview,
+  findPost,
+  isDraft,
+} from '../data/writing.js'
 import { useHash } from '../utils/useHash.js'
-import { slugify } from '../utils/slugify.js'
 import { ArrowLeft } from '../components/ArrowIcon.jsx'
 import SeriesNav from '../components/SeriesNav.jsx'
 
 function getIdFromHash(hash) {
   return String(hash || '').replace(/^#/, '').trim()
-}
-
-function getPostSlug(post) {
-  return post?.id ?? slugify(post?.title ?? '')
 }
 
 export default function WritingPage() {
@@ -18,11 +24,22 @@ export default function WritingPage() {
 
   // Find the post if we have a hash (and it's not just '#writing')
   const selectedPost = postId && postId !== 'writing'
-    ? writing.find((post) => getPostSlug(post) === postId)
+    ? findPost(postId)
     : null
+  const selectedIsDraft = isDraft(selectedPost)
+
+  // Keep search engines away from drafts opened by URL
+  useEffect(() => {
+    if (!selectedIsDraft) return undefined
+    const meta = document.createElement('meta')
+    meta.name = 'robots'
+    meta.content = 'noindex, nofollow'
+    document.head.appendChild(meta)
+    return () => meta.remove()
+  }, [selectedIsDraft])
 
   // If no posts, show coming soon
-  if (writing.length === 0) {
+  if (writing.length === 0 && !selectedPost) {
     return (
       <section aria-labelledby="writing-title">
         <h1 id="writing-title">Writing</h1>
@@ -46,9 +63,13 @@ export default function WritingPage() {
     return (
       <section aria-labelledby="writing-detail-title">
         <nav className="breadcrumb-nav" style={{ marginBottom: '1.5rem', display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
-          <a href="/#writing" className="breadcrumb-link">
+          <a
+            href={withPreview('/#writing')}
+            className="breadcrumb-link"
+            style={{ fontSize: '0.9rem', padding: '0.5rem 0.75rem' }}
+          >
             <ArrowLeft size={16} />
-            <span style={{ marginLeft: '0.5rem' }}>Back to Writing</span>
+            <span>Back to Writing</span>
           </a>
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginLeft: 'auto' }}>
             <a
@@ -83,6 +104,11 @@ export default function WritingPage() {
         </nav>
 
         <article>
+          {selectedIsDraft && (
+            <p className="draft-banner" role="note">
+              Draft - not listed publicly. Only people with this link can see it.
+            </p>
+          )}
           <header>
             {category && (
               <p className="text-muted font-size-sm">
@@ -91,9 +117,10 @@ export default function WritingPage() {
             )}
             {selectedPost.series && (
               <p className="text-muted font-size-sm" style={{ marginTop: '0.25rem' }}>
-                Series: {selectedPost.seriesTitle || selectedPost.series}
+                Series: {writingSeries[selectedPost.series]?.icon} {getSeriesTitle(selectedPost)}
               </p>
             )}
+            <SeriesNav post={selectedPost} position="top" />
             <h1 id="writing-detail-title" className="post-title">
               {selectedPost.title}
             </h1>
@@ -109,20 +136,13 @@ export default function WritingPage() {
             />
           )}
 
-          {selectedPost.series && (
-            <SeriesNav
-              currentSlug={getPostSlug(selectedPost)}
-              posts={getPostsBySeries(selectedPost.series)}
-              seriesTitle={selectedPost.seriesTitle || selectedPost.series}
-              getSlug={getPostSlug}
-            />
-          )}
-
           {!selectedPost.content && selectedPost.summary && (
             <div className="margin-top-2xl">
               <p className="text-muted line-height-loose">{selectedPost.summary}</p>
             </div>
           )}
+
+          <SeriesNav post={selectedPost} />
         </article>
       </section>
     )
@@ -162,9 +182,15 @@ export default function WritingPage() {
                       </a>
                     )}
                   </div>
+                  {isDraft(post) && <span className="draft-badge">Draft</span>}
+                  {post.series && (
+                    <p className="text-muted font-size-xs" style={{ margin: '0 0 0.25rem' }}>
+                      Series: {writingSeries[post.series]?.icon} {getSeriesTitle(post)}
+                    </p>
+                  )}
                   <a
                     className="subtitle-card"
-                    href={`/writing/#${postSlug}`}
+                    href={getPostUrl(post)}
                   >
                     {post.title}
                   </a>
