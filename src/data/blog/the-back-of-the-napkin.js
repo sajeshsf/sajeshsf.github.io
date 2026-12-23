@@ -4,6 +4,7 @@ export default {
   title: 'The Back of the Napkin: Solving Problems with Pictures',
   category: 'book-notes',
   date: '2026-12-06',
+  draft: true,
   url: '/writing/the-back-of-the-napkin',
   summary:
     "Notes on Dan Roam's book about visual thinking: how simple drawings help you see, explain, and solve problems.",
