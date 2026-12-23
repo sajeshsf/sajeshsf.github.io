@@ -5,6 +5,7 @@ export default {
   category: 'internet-finds',
   series: 'rabbit-hole',
   date: '2026-12-06',
+  draft: true,
   url: '/writing/ten-codes',
   summary: 'The radio shorthand police use - "10-4", "What\'s your 10-20?" - the full list from one department, and simple ways to use it day to day.',
   content: `<h2>10-4: Police Ten-Codes</h2>
