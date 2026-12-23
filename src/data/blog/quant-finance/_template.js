@@ -1,23 +1,26 @@
 // TEMPLATE — copy this file to start a new post in the series.
-// This file is NOT imported anywhere, so it never shows up on the site.
+// Files in this folder are NOT picked up as posts, so it never shows up on the site.
 //
-//   1. cp _template.js 01-time-value-of-money.js
+//   1. cp _template.js ../quant-finance-01-time-value-of-money.js
 //   2. Fill in id / seriesOrder / title / date / summary / content
-//   3. Register it in ./index.js (import + add to the array)
+//   3. Delete `draft: true` when it is ready to publish
 //
 // Math: write LaTeX inside the content string.
 //   Inline:  $E[X] = \\mu$          or  \\(E[X] = \\mu\\)
 //   Display: $$\\sigma^2 = E[(X-\\mu)^2]$$   or  \\[ ... \\]
 // Because content is a JS template string, every backslash must be doubled
 // (\\frac, \\sigma, \\cdot ...). A literal dollar sign is written \\$.
-import { quantSeries } from './series.js'
 
 export default {
-  ...quantSeries,
+  category: 'quant-finance',
+  series: 'quant-finance-from-scratch',
+  seriesTitle: 'Quant Finance from Scratch',
+  math: true,
   id: 'quant-finance-NN-short-slug',   // unique, used in the URL: /writing/#<id>
   seriesOrder: 99,                      // position in the series (0, 1, 2, ...)
   title: 'Concept Name',
   date: 'YYYY-MM-DD',
+  draft: true, // delete to publish
   url: '/writing/#quant-finance-NN-short-slug',
   summary: 'One-sentence summary shown on the writing grid.',
   stats: 'Notes',

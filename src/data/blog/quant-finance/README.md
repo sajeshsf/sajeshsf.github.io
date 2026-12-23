@@ -10,23 +10,15 @@ Live: `/writing/#quant-finance-00-roadmap`
 
    ```bash
    cd src/data/blog/quant-finance
-   cp _template.js 01-time-value-of-money.js
+   cp _template.js ../quant-finance-01-time-value-of-money.js
    ```
 
 2. **Fill it in** — `id`, `seriesOrder`, `title`, `date`, `url`, `summary`, `content`.
    - `id` must be unique; the post lives at `/writing/#<id>`.
    - `seriesOrder` sets the position in the series (`0` is the roadmap).
 
-3. **Register it** in [`index.js`](./index.js):
-
-   ```js
-   import timeValueOfMoney from './01-time-value-of-money.js'
-
-   export const quantFinancePosts = [
-     roadmap,
-     timeValueOfMoney,
-   ]
-   ```
+3. **Publish it** - posts in `src/data/blog/` are picked up automatically. Delete
+   `draft: true` when the post is ready to be listed.
 
 That's it. The post automatically gets the **📈 Quant Finance** category, a
 "Part N of M" label, a series table of contents, and previous/next links.
@@ -35,8 +27,7 @@ Preview locally with `npm run dev` and open `http://localhost:5173/writing/#<id>
 
 ## Writing math
 
-Posts in this series render LaTeX with KaTeX (enabled by `math: true` in
-[`series.js`](./series.js)).
+Posts in this series render LaTeX with KaTeX (enabled by `math: true`).
 
 | Kind    | Write                         |
 | ------- | ----------------------------- |
@@ -61,9 +52,7 @@ Escape `<`, `>` and `&` inside code as `&lt;`, `&gt;`, `&amp;`.
 
 ## Files
 
-| File            | Purpose                                         |
-| --------------- | ----------------------------------------------- |
-| `series.js`     | Shared category / series id / title / math flag |
-| `index.js`      | List of published posts in the series           |
-| `_template.js`  | Starting point for a new post (not published)   |
-| `00-roadmap.js` | Part 0 — motivation and topic roadmap           |
+| File                             | Purpose                                       |
+| -------------------------------- | --------------------------------------------- |
+| `_template.js`                   | Starting point for a new post (not published) |
+| `../quant-finance-00-roadmap.js` | Part 0 - motivation and topic roadmap         |

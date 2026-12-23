@@ -1,59 +1,59 @@
 import PropTypes from 'prop-types'
-import { getPostsBySeries } from '../data/writing.js'
-import { slugify } from '../utils/slugify.js'
+import { getPostsBySeries, getPostSlug, getPostUrl, getSeriesTitle } from '../data/writing.js'
 
-const getSlug = (post) => post?.id ?? slugify(post?.title ?? '')
+// Hash-only navigation keeps the scroll position, so jump back to the top
+// when moving between posts in the series.
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'instant' })
+}
 
-// Table of contents + previous/next links for posts that belong to a series.
+// "Part N of M" label (position="top"), or a table of contents with
+// previous/next links. Renders nothing for series with a single listed post.
 export default function SeriesNav({ post, position = 'bottom' }) {
-  if (!post?.series) return null
-  const posts = getPostsBySeries(post.series)
-
-  const index = posts.findIndex((p) => getSlug(p) === getSlug(post))
-  const prev = index > 0 ? posts[index - 1] : null
-  const next = index >= 0 && index < posts.length - 1 ? posts[index + 1] : null
-  const title = post.seriesTitle || post.series
+  const posts = getPostsBySeries(post?.series)
+  const index = posts.indexOf(post)
+  if (index === -1 || posts.length < 2) return null
 
   if (position === 'top') {
     return (
-      <p className="text-muted font-size-sm series-position">
-        Part {index + 1} of {posts.length} in <strong>{title}</strong>
+      <p className="text-muted font-size-sm" style={{ marginTop: '0.25rem' }}>
+        Part {index + 1} of {posts.length}
       </p>
     )
   }
 
+  const title = getSeriesTitle(post)
+  const prev = posts[index - 1]
+  const next = posts[index + 1]
+
   return (
-    <nav className="series-nav card margin-top-2xl" aria-label={`${title} series`}>
+    <nav className="series-nav margin-top-2xl" aria-label={`${title} series`}>
       <h2 className="series-nav-title">{title}</h2>
       <ol className="series-nav-list">
-        {posts.map((p) => {
-          const slug = getSlug(p)
-          const isCurrent = slug === getSlug(post)
-          return (
-            <li key={slug} className={isCurrent ? 'is-current' : undefined}>
-              {isCurrent ? (
-                <span aria-current="page">{p.title}</span>
-              ) : (
-                <a href={`/writing/#${slug}`}>{p.title}</a>
-              )}
-            </li>
-          )
-        })}
+        {posts.map((p) => (
+          <li key={getPostSlug(p)} className={p === post ? 'is-current' : undefined}>
+            {p === post ? (
+              <span aria-current="page">{p.title}</span>
+            ) : (
+              <a href={getPostUrl(p)} onClick={scrollToTop}>{p.title}</a>
+            )}
+          </li>
+        ))}
       </ol>
-      {(prev || next) && (
-        <div className="series-nav-pager">
-          {prev ? (
-            <a className="breadcrumb-link" href={`/writing/#${getSlug(prev)}`}>
-              ← {prev.title}
-            </a>
-          ) : <span />}
-          {next && (
-            <a className="breadcrumb-link series-nav-next" href={`/writing/#${getSlug(next)}`}>
-              {next.title} →
-            </a>
-          )}
-        </div>
-      )}
+      <div className="series-nav-pager">
+        {prev && (
+          <a className="series-nav-link" href={getPostUrl(prev)} onClick={scrollToTop}>
+            <span className="series-nav-label">← Previous</span>
+            <span>{prev.title}</span>
+          </a>
+        )}
+        {next && (
+          <a className="series-nav-link series-nav-next" href={getPostUrl(next)} onClick={scrollToTop}>
+            <span className="series-nav-label">Next →</span>
+            <span>{next.title}</span>
+          </a>
+        )}
+      </div>
     </nav>
   )
 }

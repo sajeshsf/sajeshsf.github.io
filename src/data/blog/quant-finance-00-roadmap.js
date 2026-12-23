@@ -1,12 +1,14 @@
 // Quant Finance from Scratch — Part 0: Why and the Roadmap
-import { quantSeries } from './series.js'
-
 export default {
-  ...quantSeries,
+  category: 'quant-finance',
+  series: 'quant-finance-from-scratch',
+  seriesTitle: 'Quant Finance from Scratch',
+  math: true,
   id: 'quant-finance-00-roadmap',
   seriesOrder: 0,
   title: 'Quant Finance from Scratch: Why and the Roadmap',
   date: '2026-11-23',
+  draft: true,
   url: '/writing/#quant-finance-00-roadmap',
   summary: 'Kicking off a learning-in-public series on quantitative finance — the motivation, the ground rules, and the rough map of topics ahead.',
   stats: 'Series intro',
