@@ -4,6 +4,7 @@ export default {
   title: 'The Gig Economy: An Overview',
   category: 'how-tos',
   date: '2026-12-07',
+  draft: true,
   url: '/writing/gig-economy',
   summary:
     'What the gig economy is, how platforms make it work, the trade-offs for workers and businesses, and how rules are changing in the EU, India and elsewhere.',

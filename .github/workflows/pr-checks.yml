@@ -73,6 +73,9 @@ jobs:
           - name: navigation
             command: npm run test:navigation
             allow_failure: false
+          - name: drafts
+            command: npm run test:drafts
+            allow_failure: false
           - name: accessibility
             command: npm run test:accessibility
             allow_failure: true
