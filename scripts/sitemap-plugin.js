@@ -14,6 +14,8 @@ const STATIC_PAGES = [
   { path: '/experience/', changefreq: 'monthly', priority: '0.9' },
   { path: '/projects/', changefreq: 'monthly', priority: '0.9' },
   { path: '/writing/', changefreq: 'weekly', priority: '0.8' },
+  { path: '/horology/', changefreq: 'monthly', priority: '0.8' },
+  { path: '/horology/#how-hand-wound-watches-work', changefreq: 'monthly', priority: '0.7' },
 ]
 
 // Fallback for post files that cannot be imported by Node (e.g. they import
