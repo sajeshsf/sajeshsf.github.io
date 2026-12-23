@@ -213,7 +213,9 @@ export function getPostsByCategory(categoryId) {
 // Helper function to get posts by series
 export function getPostsBySeries(seriesId) {
   if (!seriesId) return []
-  return writing.filter((post) => post.series === seriesId)
+  return writing
+    .filter((post) => post.series === seriesId)
+    .sort((a, b) => (a.seriesOrder ?? Infinity) - (b.seriesOrder ?? Infinity) || 0)
 }
 
 // Helper function to get posts that have no category yet

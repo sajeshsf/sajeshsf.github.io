@@ -47,6 +47,7 @@ Drafts are unlisted, not private: the content ships in the site's JavaScript, so
 - **content**: Full HTML content of the post (required)
 - **category**: Optional while drafting - an uncategorized post still renders; assign a category later
 - **series**: Optional series id from `writingSeries` in `writing.js` (`'brain-dump'`, `'rabbit-hole'`, `'self-introspection'`)
+- **seriesOrder**: Position of the post in its series (optional). Series with 2+ listed posts get "Part N of M", a table of contents and previous/next links
 - **seriesTitle**: Legacy display name for series not in the registry (optional)
 
 ## Series vs. Category
