@@ -5,6 +5,7 @@ export default {
   category: 'book-notes',
   series: 'rabbit-hole',
   date: '2026-11-20',
+  draft: true,
   url: '/writing/essentialism',
   summary: 'Notes on Greg McKeown\'s Essentialism - doing less, but better, and making trade-offs on purpose.',
   stats: 'Draft',
