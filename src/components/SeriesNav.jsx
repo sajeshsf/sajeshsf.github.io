@@ -8,9 +8,10 @@ function scrollToTop() {
 }
 
 // "Part N of M" label (position="top"), or a table of contents with
-// previous/next links. Renders nothing for series with a single listed post.
+// previous/next links. Only for ordered series (posts with a seriesOrder) that
+// have at least two listed posts; Rabbit Hole and the like have no order.
 export default function SeriesNav({ post, position = 'bottom' }) {
-  const posts = getPostsBySeries(post?.series)
+  const posts = getPostsBySeries(post?.series).filter((p) => p.seriesOrder != null)
   const index = posts.indexOf(post)
   if (index === -1 || posts.length < 2) return null
 
