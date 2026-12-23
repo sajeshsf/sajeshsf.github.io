@@ -17,4 +17,4 @@ Hash-based routing is used for individual articles:
 
 1. Create `src/data/horology/<article-id>.js` exporting `{ id, title, topic, date, summary, content }`
 2. Import it in `src/data/horology.js` and add it to the `horology` array
-3. Add the article URL to `public/sitemap.xml`
+3. Add the article URL to `STATIC_PAGES` in `scripts/sitemap-plugin.js`
