@@ -45,6 +45,12 @@ export const writingCategories = {
     description: 'Stories from travels, food adventures, and life experiences',
     icon: '✈️',
   },
+  'quant-finance': {
+    id: 'quant-finance',
+    name: 'Quant Finance',
+    description: 'Learning quantitative finance from scratch, one concept at a time',
+    icon: '📈',
+  },
   writes: {
     id: 'writes',
     name: 'Writes',

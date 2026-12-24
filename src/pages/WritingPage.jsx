@@ -10,6 +10,7 @@ import {
   findPost,
   isDraft,
 } from '../data/writing.js'
+import MathContent from '../components/MathContent.jsx'
 import { useHash } from '../utils/useHash.js'
 import { ArrowLeft } from '../components/ArrowIcon.jsx'
 import SeriesNav from '../components/SeriesNav.jsx'
@@ -130,9 +131,11 @@ export default function WritingPage() {
           </header>
 
           {selectedPost.content && (
-            <div
+            <MathContent
+              key={postId}
               className="writing-content margin-top-2xl"
-              dangerouslySetInnerHTML={{ __html: selectedPost.content }}
+              html={selectedPost.content}
+              math={Boolean(selectedPost.math)}
             />
           )}
 

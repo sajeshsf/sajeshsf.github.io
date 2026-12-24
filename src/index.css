@@ -2285,6 +2285,12 @@ html {
   white-space: pre;
 }
 
+.writing-content .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
 /* Tables inside blog posts */
 .writing-content table {
   width: 100%;
