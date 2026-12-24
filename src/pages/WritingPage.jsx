@@ -12,6 +12,7 @@ import {
 } from '../data/writing.js'
 import { useHash } from '../utils/useHash.js'
 import { ArrowLeft } from '../components/ArrowIcon.jsx'
+import SeriesNav from '../components/SeriesNav.jsx'
 
 function getIdFromHash(hash) {
   return String(hash || '').replace(/^#/, '').trim()
@@ -119,6 +120,7 @@ export default function WritingPage() {
                 Series: {writingSeries[selectedPost.series]?.icon} {getSeriesTitle(selectedPost)}
               </p>
             )}
+            <SeriesNav post={selectedPost} position="top" />
             <h1 id="writing-detail-title" className="post-title">
               {selectedPost.title}
             </h1>
@@ -139,6 +141,8 @@ export default function WritingPage() {
               <p className="text-muted line-height-loose">{selectedPost.summary}</p>
             </div>
           )}
+
+          <SeriesNav post={selectedPost} />
         </article>
       </section>
     )
